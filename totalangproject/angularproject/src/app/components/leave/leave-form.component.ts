@@ -2,9 +2,11 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { Router, ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { ApiService } from '../../services/api.service';
 import { Leave } from '../../models/leave.model';
+import { Employee } from '../../models/employee.model';
+import { LeaveType } from '../../models/leave-type.model';
 
 @Component({
   selector: 'app-leave-form',
@@ -15,31 +17,34 @@ import { Leave } from '../../models/leave.model';
 export class LeaveFormComponent implements OnInit {
   leave: Leave = {
     EMPID: 0,
+    EMPLOYEEID: 0,
     LEAVETYPE: '',
+    LEAVETYPEID: 0,
     STARTDATE: '',
     ENDDATE: '',
     REASON: '',
     STATUS: 'Pending'
   };
-  employees: any[] = [];
-  leaveTypes: any[] = [];
+  employees: Employee[] = [];
+  leaveTypes: LeaveType[] = [];
   isEdit = false;
-  leaveId?: number;
-  isLoading = false;
+  leaveId: number | null = null;
 
   constructor(
     private apiService: ApiService,
-    private router: Router,
-    private route: ActivatedRoute
-  ) {}
+    private route: ActivatedRoute,
+    private router: Router
+  ) { }
 
   ngOnInit(): void {
     this.loadEmployees();
     this.loadLeaveTypes();
-    this.leaveId = this.route.snapshot.params['id'];
-    if (this.leaveId) {
+    
+    const id = this.route.snapshot.paramMap.get('id');
+    if (id) {
       this.isEdit = true;
-      this.loadLeave();
+      this.leaveId = +id;
+      this.loadLeave(this.leaveId);
     }
   }
 
@@ -65,22 +70,18 @@ export class LeaveFormComponent implements OnInit {
     });
   }
 
-  loadLeave(): void {
-    if (this.leaveId) {
-      this.apiService.getLeave(this.leaveId).subscribe({
-        next: (leave) => {
-          this.leave = leave;
-        },
-        error: (error) => {
-          console.error('Error loading leave:', error);
-        }
-      });
-    }
+  loadLeave(id: number): void {
+    this.apiService.getLeave(id).subscribe({
+      next: (leave) => {
+        this.leave = leave;
+      },
+      error: (error) => {
+        console.error('Error loading leave:', error);
+      }
+    });
   }
 
   onSubmit(): void {
-    this.isLoading = true;
-    
     if (this.isEdit && this.leaveId) {
       this.apiService.updateLeave(this.leaveId, this.leave).subscribe({
         next: (response) => {
@@ -88,7 +89,6 @@ export class LeaveFormComponent implements OnInit {
         },
         error: (error) => {
           console.error('Error updating leave:', error);
-          this.isLoading = false;
         }
       });
     } else {
@@ -98,7 +98,6 @@ export class LeaveFormComponent implements OnInit {
         },
         error: (error) => {
           console.error('Error creating leave:', error);
-          this.isLoading = false;
         }
       });
     }

@@ -1,6 +1,8 @@
 
 export interface Department {
-  DEPTID?: number;
-  DEPTNAME: string;
-  DEPTSHORTNAME: string;
+  DEPARTMENTID?: number;
+  DEPARTMENT: string;
+  COMPANYID?: number;
+  COMPANY?: string;
+  DATECREATED?: string;
 }

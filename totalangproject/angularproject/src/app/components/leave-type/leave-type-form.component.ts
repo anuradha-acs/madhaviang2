@@ -2,7 +2,7 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { Router, ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { ApiService } from '../../services/api.service';
 import { LeaveType } from '../../models/leave-type.model';
 
@@ -17,25 +17,22 @@ export class LeaveTypeFormComponent implements OnInit {
     LEAVETYPE: '',
     LEAVEDETAILS: ''
   };
-  
-  isEditMode = false;
+  isEdit = false;
   leaveTypeId: number | null = null;
-  saving = false;
 
   constructor(
     private apiService: ApiService,
-    private router: Router,
-    private route: ActivatedRoute
+    private route: ActivatedRoute,
+    private router: Router
   ) { }
 
   ngOnInit(): void {
-    this.route.params.subscribe(params => {
-      if (params['id']) {
-        this.isEditMode = true;
-        this.leaveTypeId = +params['id'];
-        this.loadLeaveType(this.leaveTypeId);
-      }
-    });
+    const id = this.route.snapshot.paramMap.get('id');
+    if (id) {
+      this.isEdit = true;
+      this.leaveTypeId = +id;
+      this.loadLeaveType(this.leaveTypeId);
+    }
   }
 
   loadLeaveType(id: number): void {
@@ -45,39 +42,33 @@ export class LeaveTypeFormComponent implements OnInit {
       },
       error: (error) => {
         console.error('Error loading leave type:', error);
-        this.router.navigate(['/leave-types']);
       }
     });
   }
 
   onSubmit(): void {
-    if (!this.isFormValid()) {
-      return;
+    if (this.isEdit && this.leaveTypeId) {
+      this.apiService.updateLeaveType(this.leaveTypeId, this.leaveType).subscribe({
+        next: (response) => {
+          this.router.navigate(['/leave-types']);
+        },
+        error: (error) => {
+          console.error('Error updating leave type:', error);
+        }
+      });
+    } else {
+      this.apiService.createLeaveType(this.leaveType).subscribe({
+        next: (response) => {
+          this.router.navigate(['/leave-types']);
+        },
+        error: (error) => {
+          console.error('Error creating leave type:', error);
+        }
+      });
     }
-
-    this.saving = true;
-
-    const operation = this.isEditMode 
-      ? this.apiService.updateLeaveType(this.leaveTypeId!, this.leaveType)
-      : this.apiService.createLeaveType(this.leaveType);
-
-    operation.subscribe({
-      next: (response) => {
-        this.saving = false;
-        this.router.navigate(['/leave-types']);
-      },
-      error: (error) => {
-        console.error('Error saving leave type:', error);
-        this.saving = false;
-      }
-    });
   }
 
   onCancel(): void {
     this.router.navigate(['/leave-types']);
-  }
-
-  private isFormValid(): boolean {
-    return !!(this.leaveType.LEAVETYPE);
   }
 }

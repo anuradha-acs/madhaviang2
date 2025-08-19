@@ -2,7 +2,7 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { Router, ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { ApiService } from '../../services/api.service';
 import { Employee } from '../../models/employee.model';
 import { Department } from '../../models/department.model';
@@ -16,36 +16,34 @@ import { Department } from '../../models/department.model';
 export class EmployeeFormComponent implements OnInit {
   employee: Employee = {
     FNAME: '',
-    LNAME: '',
     MNAME: '',
-    ADDRESS: '',
-    CONTACTNO: '',
+    LNAME: '',
     POSITION: '',
     DEPARTMENTID: 0,
-    DATEHIRED: new Date().toISOString().split('T')[0]
+    CONTACTNO: '',
+    DATEHIRED: '',
+    ADDRESS: '',
+    EMAIL: ''
   };
-  
   departments: Department[] = [];
-  isEditMode = false;
+  isEdit = false;
   employeeId: number | null = null;
-  saving = false;
 
   constructor(
     private apiService: ApiService,
-    private router: Router,
-    private route: ActivatedRoute
+    private route: ActivatedRoute,
+    private router: Router
   ) { }
 
   ngOnInit(): void {
     this.loadDepartments();
     
-    this.route.params.subscribe(params => {
-      if (params['id']) {
-        this.isEditMode = true;
-        this.employeeId = +params['id'];
-        this.loadEmployee(this.employeeId);
-      }
-    });
+    const id = this.route.snapshot.paramMap.get('id');
+    if (id) {
+      this.isEdit = true;
+      this.employeeId = +id;
+      this.loadEmployee(this.employeeId);
+    }
   }
 
   loadDepartments(): void {
@@ -66,40 +64,38 @@ export class EmployeeFormComponent implements OnInit {
       },
       error: (error) => {
         console.error('Error loading employee:', error);
-        this.router.navigate(['/employees']);
       }
     });
   }
 
   onSubmit(): void {
-    if (!this.isFormValid()) {
-      return;
+    if (this.isEdit && this.employeeId) {
+      this.apiService.updateEmployee(this.employeeId, this.employee).subscribe({
+        next: (response) => {
+          this.router.navigate(['/employees']);
+        },
+        error: (error) => {
+          console.error('Error updating employee:', error);
+        }
+      });
+    } else {
+      this.apiService.createEmployee(this.employee).subscribe({
+        next: (response) => {
+          this.router.navigate(['/employees']);
+        },
+        error: (error) => {
+          console.error('Error creating employee:', error);
+        }
+      });
     }
-
-    this.saving = true;
-
-    const operation = this.isEditMode 
-      ? this.apiService.updateEmployee(this.employeeId!, this.employee)
-      : this.apiService.createEmployee(this.employee);
-
-    operation.subscribe({
-      next: (response) => {
-        this.saving = false;
-        this.router.navigate(['/employees']);
-      },
-      error: (error) => {
-        console.error('Error saving employee:', error);
-        this.saving = false;
-      }
-    });
   }
 
   onCancel(): void {
     this.router.navigate(['/employees']);
   }
 
-  private isFormValid(): boolean {
-    return !!(this.employee.FNAME && this.employee.LNAME && 
+  isFormValid(): boolean {
+    return !!(this.employee.FNAME && this.employee.LNAME &&
               this.employee.POSITION && this.employee.DEPARTMENTID);
   }
 }

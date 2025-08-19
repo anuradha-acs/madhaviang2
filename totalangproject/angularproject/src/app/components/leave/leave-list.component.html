@@ -9,20 +9,19 @@
 
   <div class="card shadow mb-4">
     <div class="card-header py-3">
-      <h6 class="m-0 font-weight-bold text-primary">Leave Applications List</h6>
+      <h6 class="m-0 font-weight-bold text-primary">Leave Applications</h6>
     </div>
     <div class="card-body">
       <div class="table-responsive">
-        <table class="table table-bordered" width="100%" cellspacing="0">
+        <table class="table table-bordered" id="dataTable" width="100%" cellspacing="0">
           <thead>
             <tr>
-              <th>Employee</th>
+              <th>Employee Name</th>
               <th>Leave Type</th>
               <th>Start Date</th>
               <th>End Date</th>
               <th>Days</th>
               <th>Status</th>
-              <th>Reason</th>
               <th>Actions</th>
             </tr>
           </thead>
@@ -32,39 +31,40 @@
               <td>{{ leave.LEAVETYPE }}</td>
               <td>{{ leave.STARTDATE | date:'short' }}</td>
               <td>{{ leave.ENDDATE | date:'short' }}</td>
-              <td>{{ leave.NUMOFDAYS }}</td>
+              <td>{{ leave.NUMOFDAYS || leave.NODAYS }}</td>
               <td>
-                <span class="badge" [ngClass]="getStatusClass(leave.LEAVESTATUS)">
-                  {{ leave.LEAVESTATUS }}
+                <span class="badge" 
+                      [ngClass]="{
+                        'badge-success': (leave.STATUS || leave.LEAVESTATUS) === 'Approved',
+                        'badge-warning': (leave.STATUS || leave.LEAVESTATUS) === 'Pending',
+                        'badge-danger': (leave.STATUS || leave.LEAVESTATUS) === 'Rejected'
+                      }">
+                  {{ leave.STATUS || leave.LEAVESTATUS }}
                 </span>
               </td>
-              <td>{{ leave.REASON }}</td>
               <td>
-                <div class="btn-group" role="group">
-                  <a [routerLink]="['/leaves/edit', leave.LEAVEID]" 
-                     class="btn btn-sm btn-primary">
-                    <i class="fas fa-edit"></i>
-                  </a>
-                  <button *ngIf="leave.LEAVESTATUS === 'Pending'" 
-                          (click)="approveLeave(leave.LEAVEID!)" 
-                          class="btn btn-sm btn-success">
-                    <i class="fas fa-check"></i>
-                  </button>
-                  <button *ngIf="leave.LEAVESTATUS === 'Pending'" 
-                          (click)="rejectLeave(leave.LEAVEID!)" 
-                          class="btn btn-sm btn-warning">
-                    <i class="fas fa-times"></i>
-                  </button>
-                  <button (click)="deleteLeave(leave.LEAVEID!)" 
-                          class="btn btn-sm btn-danger"
-                          [disabled]="deleting">
-                    <i class="fas fa-trash"></i>
-                  </button>
-                </div>
+                <a [routerLink]="['/leaves/edit', leave.LEAVEID]" 
+                   class="btn btn-sm btn-warning mr-2">
+                  <i class="fas fa-edit"></i> Edit
+                </a>
+                <button (click)="approveLeave(leave.LEAVEID!)" 
+                        class="btn btn-sm btn-success mr-1"
+                        *ngIf="(leave.STATUS || leave.LEAVESTATUS) === 'Pending'">
+                  <i class="fas fa-check"></i> Approve
+                </button>
+                <button (click)="rejectLeave(leave.LEAVEID!)" 
+                        class="btn btn-sm btn-warning mr-1"
+                        *ngIf="(leave.STATUS || leave.LEAVESTATUS) === 'Pending'">
+                  <i class="fas fa-times"></i> Reject
+                </button>
+                <button (click)="deleteLeave(leave.LEAVEID!)" 
+                        class="btn btn-sm btn-danger" [disabled]="deleting">
+                  <i class="fas fa-trash"></i> Delete
+                </button>
               </td>
             </tr>
             <tr *ngIf="leaves.length === 0">
-              <td colspan="8" class="text-center">No leave applications found</td>
+              <td colspan="7" class="text-center">No leave applications found</td>
             </tr>
           </tbody>
         </table>

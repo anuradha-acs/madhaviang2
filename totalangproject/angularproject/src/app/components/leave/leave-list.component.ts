@@ -36,11 +36,11 @@ export class LeaveListComponent implements OnInit {
     if (confirm('Are you sure you want to delete this leave application?')) {
       this.deleting = true;
       this.apiService.deleteLeave(id).subscribe({
-        next: (response) => {
+        next: (response: any) => {
           this.loadLeaves();
           this.deleting = false;
         },
-        error: (error) => {
+        error: (error: any) => {
           console.error('Error deleting leave:', error);
           this.deleting = false;
         }
@@ -50,11 +50,13 @@ export class LeaveListComponent implements OnInit {
 
   approveLeave(id: number): void {
     if (confirm('Are you sure you want to approve this leave application?')) {
-      this.apiService.approveLeave(id).subscribe({
-        next: (response) => {
+      // For now, we'll use the updateLeave method with approved status
+      const updatedLeave: Leave = { LEAVESTATUS: 'Approved' };
+      this.apiService.updateLeave(id, updatedLeave).subscribe({
+        next: (response: any) => {
           this.loadLeaves();
         },
-        error: (error) => {
+        error: (error: any) => {
           console.error('Error approving leave:', error);
         }
       });
@@ -63,23 +65,16 @@ export class LeaveListComponent implements OnInit {
 
   rejectLeave(id: number): void {
     if (confirm('Are you sure you want to reject this leave application?')) {
-      this.apiService.rejectLeave(id).subscribe({
-        next: (response) => {
+      // For now, we'll use the updateLeave method with rejected status
+      const updatedLeave: Leave = { LEAVESTATUS: 'Rejected' };
+      this.apiService.updateLeave(id, updatedLeave).subscribe({
+        next: (response: any) => {
           this.loadLeaves();
         },
-        error: (error) => {
+        error: (error: any) => {
           console.error('Error rejecting leave:', error);
         }
       });
-    }
-  }
-
-  getStatusClass(status: string): string {
-    switch(status?.toLowerCase()) {
-      case 'approved': return 'badge-success';
-      case 'rejected': return 'badge-danger';
-      case 'pending': return 'badge-warning';
-      default: return 'badge-secondary';
     }
   }
 }

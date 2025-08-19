@@ -2,5 +2,6 @@
 export interface LeaveType {
   LEAVTID?: number;
   LEAVETYPE: string;
-  DESCRIPTION: string;
+  LEAVEDETAILS?: string;
+  DATECREATED?: string;
 }
