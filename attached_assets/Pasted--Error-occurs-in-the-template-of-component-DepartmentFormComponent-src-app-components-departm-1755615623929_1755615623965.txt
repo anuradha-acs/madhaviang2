@@ -1,0 +1,782 @@
+  Error occurs in the template of component DepartmentFormComponent.
+
+    src/app/components/department/department-form.component.ts:12:15:
+      12 │   templateUrl: './department-form.component.html',
+         ╵                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] TS2353: Object literal may only specify known properties, and 'DEPARTMENT' does not exist in type 'Department'. [plugin angular-compiler]
+
+    src/app/components/department/department-form.component.ts:17:4:
+      17 │     DEPARTMENT: '',
+         ╵     ~~~~~~~~~~
+
+
+✘ [ERROR] TS2339: Property 'DEPARTMENTID' does not exist on type 'Department'. [plugin angular-compiler]
+
+    src/app/components/department/department-list.component.html:27:32:
+      27 │               <td>{{ department.DEPARTMENTID }}</td>
+         ╵                                 ~~~~~~~~~~~~
+
+  Error occurs in the template of component DepartmentListComponent.
+
+    src/app/components/department/department-list.component.ts:11:15:
+      11 │   templateUrl: './department-list.component.html',
+         ╵                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] TS2339: Property 'DEPARTMENT' does not exist on type 'Department'. [plugin angular-compiler]
+
+    src/app/components/department/department-list.component.html:28:32:
+      28 │               <td>{{ department.DEPARTMENT }}</td>
+         ╵                                 ~~~~~~~~~~
+
+  Error occurs in the template of component DepartmentListComponent.
+
+    src/app/components/department/department-list.component.ts:11:15:
+      11 │   templateUrl: './department-list.component.html',
+         ╵                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] TS2339: Property 'COMPANY' does not exist on type 'Department'. [plugin angular-compiler]
+
+    src/app/components/department/department-list.component.html:29:32:
+      29 │               <td>{{ department.COMPANY }}</td>
+         ╵                                 ~~~~~~~
+
+  Error occurs in the template of component DepartmentListComponent.
+
+    src/app/components/department/department-list.component.ts:11:15:
+      11 │   templateUrl: './department-list.component.html',
+         ╵                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] TS2339: Property 'DEPARTMENTID' does not exist on type 'Department'. [plugin angular-compiler]
+
+    src/app/components/department/department-list.component.html:31:66:
+      31 │ ...  <a [routerLink]="['/departments/edit', department.DEPARTMENTID]"
+         ╵                                                        ~~~~~~~~~~~~
+
+  Error occurs in the template of component DepartmentListComponent.
+
+    src/app/components/department/department-list.component.ts:11:15:
+      11 │   templateUrl: './department-list.component.html',
+         ╵                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] TS2339: Property 'DEPARTMENTID' does not exist on type 'Department'. [plugin angular-compiler]
+
+    src/app/components/department/department-list.component.html:35:61:
+      35 │ ...      <button (click)="deleteDepartment(department.DEPARTMENTID!)"
+         ╵                                                       ~~~~~~~~~~~~
+
+  Error occurs in the template of component DepartmentListComponent.
+
+    src/app/components/department/department-list.component.ts:11:15:
+      11 │   templateUrl: './department-list.component.html',
+         ╵                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] TS2339: Property 'FNAME' does not exist on type 'Employee'. [plugin angular-compiler]
+
+    src/app/components/employee/employee-form.component.html:21:43:
+      21 │                      [(ngModel)]="employee.FNAME" required>
+         ╵                                            ~~~~~
+
+  Error occurs in the template of component EmployeeFormComponent.
+
+    src/app/components/employee/employee-form.component.ts:13:15:
+      13 │   templateUrl: './employee-form.component.html',
+         ╵                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] TS2339: Property 'FNAME' does not exist on type 'Employee'. [plugin angular-compiler]
+
+    src/app/components/employee/employee-form.component.html:21:43:
+      21 │                      [(ngModel)]="employee.FNAME" required>
+         ╵                                            ~~~~~
+
+  Error occurs in the template of component EmployeeFormComponent.
+
+    src/app/components/employee/employee-form.component.ts:13:15:
+      13 │   templateUrl: './employee-form.component.html',
+         ╵                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] TS2551: Property 'MNAME' does not exist on type 'Employee'. Did you mean 'EMPNAME'? [plugin angular-compiler]
+
+    src/app/components/employee/employee-form.component.html:28:43:
+      28 │                      [(ngModel)]="employee.MNAME">
+         ╵                                            ~~~~~
+
+  Error occurs in the template of component EmployeeFormComponent.
+
+    src/app/components/employee/employee-form.component.ts:13:15:
+      13 │   templateUrl: './employee-form.component.html',
+         ╵                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] TS2551: Property 'MNAME' does not exist on type 'Employee'. Did you mean 'EMPNAME'? [plugin angular-compiler]
+
+    src/app/components/employee/employee-form.component.html:28:43:
+      28 │                      [(ngModel)]="employee.MNAME">
+         ╵                                            ~~~~~
+
+  Error occurs in the template of component EmployeeFormComponent.
+
+    src/app/components/employee/employee-form.component.ts:13:15:
+      13 │   templateUrl: './employee-form.component.html',
+         ╵                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] TS2339: Property 'LNAME' does not exist on type 'Employee'. [plugin angular-compiler]
+
+    src/app/components/employee/employee-form.component.html:35:43:
+      35 │                      [(ngModel)]="employee.LNAME" required>
+         ╵                                            ~~~~~
+
+  Error occurs in the template of component EmployeeFormComponent.
+
+    src/app/components/employee/employee-form.component.ts:13:15:
+      13 │   templateUrl: './employee-form.component.html',
+         ╵                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] TS2339: Property 'LNAME' does not exist on type 'Employee'. [plugin angular-compiler]
+
+    src/app/components/employee/employee-form.component.html:35:43:
+      35 │                      [(ngModel)]="employee.LNAME" required>
+         ╵                                            ~~~~~
+
+  Error occurs in the template of component EmployeeFormComponent.
+
+    src/app/components/employee/employee-form.component.ts:13:15:
+      13 │   templateUrl: './employee-form.component.html',
+         ╵                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] TS2339: Property 'POSITION' does not exist on type 'Employee'. [plugin angular-compiler]
+
+    src/app/components/employee/employee-form.component.html:45:43:
+      45 │                      [(ngModel)]="employee.POSITION" required>
+         ╵                                            ~~~~~~~~
+
+  Error occurs in the template of component EmployeeFormComponent.
+
+    src/app/components/employee/employee-form.component.ts:13:15:
+      13 │   templateUrl: './employee-form.component.html',
+         ╵                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] TS2339: Property 'POSITION' does not exist on type 'Employee'. [plugin angular-compiler]
+
+    src/app/components/employee/employee-form.component.html:45:43:
+      45 │                      [(ngModel)]="employee.POSITION" required>
+         ╵                                            ~~~~~~~~
+
+  Error occurs in the template of component EmployeeFormComponent.
+
+    src/app/components/employee/employee-form.component.ts:13:15:
+      13 │   templateUrl: './employee-form.component.html',
+         ╵                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] TS2551: Property 'DEPARTMENTID' does not exist on type 'Employee'. Did you mean 'DEPARTMENT'? [plugin angular-compiler]
+
+    src/app/components/employee/employee-form.component.html:52:44:
+      52 │                       [(ngModel)]="employee.DEPARTMENTID" required>
+         ╵                                             ~~~~~~~~~~~~
+
+  Error occurs in the template of component EmployeeFormComponent.
+
+    src/app/components/employee/employee-form.component.ts:13:15:
+      13 │   templateUrl: './employee-form.component.html',
+         ╵                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] TS2551: Property 'DEPARTMENTID' does not exist on type 'Employee'. Did you mean 'DEPARTMENT'? [plugin angular-compiler]
+
+    src/app/components/employee/employee-form.component.html:52:44:
+      52 │                       [(ngModel)]="employee.DEPARTMENTID" required>
+         ╵                                             ~~~~~~~~~~~~
+
+  Error occurs in the template of component EmployeeFormComponent.
+
+    src/app/components/employee/employee-form.component.ts:13:15:
+      13 │   templateUrl: './employee-form.component.html',
+         ╵                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] TS2339: Property 'DEPARTMENTID' does not exist on type 'Department'. [plugin angular-compiler]
+
+    src/app/components/employee/employee-form.component.html:54:71:
+      54 │ ...tion *ngFor="let dept of departments" [value]="dept.DEPARTMENTID">
+         ╵                                                        ~~~~~~~~~~~~
+
+  Error occurs in the template of component EmployeeFormComponent.
+
+    src/app/components/employee/employee-form.component.ts:13:15:
+      13 │   templateUrl: './employee-form.component.html',
+         ╵                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] TS2339: Property 'DEPARTMENTID' does not exist on type 'Department'. [plugin angular-compiler]
+
+    src/app/components/employee/employee-form.component.html:54:71:
+      54 │ ...tion *ngFor="let dept of departments" [value]="dept.DEPARTMENTID">
+         ╵                                                        ~~~~~~~~~~~~
+
+  Error occurs in the template of component EmployeeFormComponent.
+
+    src/app/components/employee/employee-form.component.ts:13:15:
+      13 │   templateUrl: './employee-form.component.html',
+         ╵                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] TS2339: Property 'DEPARTMENT' does not exist on type 'Department'. [plugin angular-compiler]
+
+    src/app/components/employee/employee-form.component.html:55:26:
+      55 │                   {{ dept.DEPARTMENT }}
+         ╵                           ~~~~~~~~~~
+
+  Error occurs in the template of component EmployeeFormComponent.
+
+    src/app/components/employee/employee-form.component.ts:13:15:
+      13 │   templateUrl: './employee-form.component.html',
+         ╵                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] TS2339: Property 'CONTACTNO' does not exist on type 'Employee'. [plugin angular-compiler]
+
+    src/app/components/employee/employee-form.component.html:67:43:
+      67 │                      [(ngModel)]="employee.CONTACTNO">
+         ╵                                            ~~~~~~~~~
+
+  Error occurs in the template of component EmployeeFormComponent.
+
+    src/app/components/employee/employee-form.component.ts:13:15:
+      13 │   templateUrl: './employee-form.component.html',
+         ╵                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] TS2339: Property 'CONTACTNO' does not exist on type 'Employee'. [plugin angular-compiler]
+
+    src/app/components/employee/employee-form.component.html:67:43:
+      67 │                      [(ngModel)]="employee.CONTACTNO">
+         ╵                                            ~~~~~~~~~
+
+  Error occurs in the template of component EmployeeFormComponent.
+
+    src/app/components/employee/employee-form.component.ts:13:15:
+      13 │   templateUrl: './employee-form.component.html',
+         ╵                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] TS2339: Property 'DATEHIRED' does not exist on type 'Employee'. [plugin angular-compiler]
+
+    src/app/components/employee/employee-form.component.html:74:43:
+      74 │                      [(ngModel)]="employee.DATEHIRED">
+         ╵                                            ~~~~~~~~~
+
+  Error occurs in the template of component EmployeeFormComponent.
+
+    src/app/components/employee/employee-form.component.ts:13:15:
+      13 │   templateUrl: './employee-form.component.html',
+         ╵                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] TS2339: Property 'DATEHIRED' does not exist on type 'Employee'. [plugin angular-compiler]
+
+    src/app/components/employee/employee-form.component.html:74:43:
+      74 │                      [(ngModel)]="employee.DATEHIRED">
+         ╵                                            ~~~~~~~~~
+
+  Error occurs in the template of component EmployeeFormComponent.
+
+    src/app/components/employee/employee-form.component.ts:13:15:
+      13 │   templateUrl: './employee-form.component.html',
+         ╵                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] TS2339: Property 'ADDRESS' does not exist on type 'Employee'. [plugin angular-compiler]
+
+    src/app/components/employee/employee-form.component.html:82:42:
+      82 │                     [(ngModel)]="employee.ADDRESS"></textarea>
+         ╵                                           ~~~~~~~
+
+  Error occurs in the template of component EmployeeFormComponent.
+
+    src/app/components/employee/employee-form.component.ts:13:15:
+      13 │   templateUrl: './employee-form.component.html',
+         ╵                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] TS2339: Property 'ADDRESS' does not exist on type 'Employee'. [plugin angular-compiler]
+
+    src/app/components/employee/employee-form.component.html:82:42:
+      82 │                     [(ngModel)]="employee.ADDRESS"></textarea>
+         ╵                                           ~~~~~~~
+
+  Error occurs in the template of component EmployeeFormComponent.
+
+    src/app/components/employee/employee-form.component.ts:13:15:
+      13 │   templateUrl: './employee-form.component.html',
+         ╵                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] TS2353: Object literal may only specify known properties, and 'FNAME' does not exist in type 'Employee'. [plugin angular-compiler]
+
+    src/app/components/employee/employee-form.component.ts:18:4:
+      18 │     FNAME: '',
+         ╵     ~~~~~
+
+
+✘ [ERROR] TS2339: Property 'FNAME' does not exist on type 'Employee'. [plugin angular-compiler]
+
+    src/app/components/employee/employee-form.component.ts:102:28:
+      102 │     return !!(this.employee.FNAME && this.employee.LNAME &&
+          ╵                             ~~~~~
+
+
+✘ [ERROR] TS2339: Property 'LNAME' does not exist on type 'Employee'. [plugin angular-compiler]
+
+    src/app/components/employee/employee-form.component.ts:102:51:
+      102 │     return !!(this.employee.FNAME && this.employee.LNAME &&
+          ╵                                                    ~~~~~
+
+
+✘ [ERROR] TS2339: Property 'POSITION' does not exist on type 'Employee'. [plugin angular-compiler]
+
+    src/app/components/employee/employee-form.component.ts:103:28:
+      103 │               this.employee.POSITION && this.employee.DEPARTMENTID);
+          ╵                             ~~~~~~~~
+
+
+✘ [ERROR] TS2551: Property 'DEPARTMENTID' does not exist on type 'Employee'. Did you mean 'DEPARTMENT'? [plugin angular-compiler]
+
+    src/app/components/employee/employee-form.component.ts:103:54:
+      103 │               this.employee.POSITION && this.employee.DEPARTMENTID);
+          ╵                                                       ~~~~~~~~~~~~
+
+  'DEPARTMENT' is declared here.
+
+    src/app/models/employee.model.ts:11:2:
+      11 │   DEPARTMENT: string;
+         ╵   ~~~~~~~~~~
+
+
+✘ [ERROR] TS2339: Property 'EmpNo' does not exist on type 'Employee'. [plugin angular-compiler]
+
+    src/app/components/employee/employee-list.component.html:31:30:
+      31 │               <td>{{ employee.EmpNo }}</td>
+         ╵                               ~~~~~
+
+  Error occurs in the template of component EmployeeListComponent.
+
+    src/app/components/employee/employee-list.component.ts:11:15:
+      11 │   templateUrl: './employee-list.component.html',
+         ╵                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] TS2339: Property 'FNAME' does not exist on type 'Employee'. [plugin angular-compiler]
+
+    src/app/components/employee/employee-list.component.html:32:30:
+      32 │               <td>{{ employee.FNAME }} {{ employee.LNAME }}</td>
+         ╵                               ~~~~~
+
+  Error occurs in the template of component EmployeeListComponent.
+
+    src/app/components/employee/employee-list.component.ts:11:15:
+      11 │   templateUrl: './employee-list.component.html',
+         ╵                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] TS2339: Property 'LNAME' does not exist on type 'Employee'. [plugin angular-compiler]
+
+    src/app/components/employee/employee-list.component.html:32:51:
+      32 │               <td>{{ employee.FNAME }} {{ employee.LNAME }}</td>
+         ╵                                                    ~~~~~
+
+  Error occurs in the template of component EmployeeListComponent.
+
+    src/app/components/employee/employee-list.component.ts:11:15:
+      11 │   templateUrl: './employee-list.component.html',
+         ╵                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] TS2339: Property 'POSITION' does not exist on type 'Employee'. [plugin angular-compiler]
+
+    src/app/components/employee/employee-list.component.html:33:30:
+      33 │               <td>{{ employee.POSITION }}</td>
+         ╵                               ~~~~~~~~
+
+  Error occurs in the template of component EmployeeListComponent.
+
+    src/app/components/employee/employee-list.component.ts:11:15:
+      11 │   templateUrl: './employee-list.component.html',
+         ╵                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] TS2339: Property 'CONTACTNO' does not exist on type 'Employee'. [plugin angular-compiler]
+
+    src/app/components/employee/employee-list.component.html:36:30:
+      36 │               <td>{{ employee.CONTACTNO }}</td>
+         ╵                               ~~~~~~~~~
+
+  Error occurs in the template of component EmployeeListComponent.
+
+    src/app/components/employee/employee-list.component.ts:11:15:
+      11 │   templateUrl: './employee-list.component.html',
+         ╵                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] TS2339: Property 'DATEHIRED' does not exist on type 'Employee'. [plugin angular-compiler]
+
+    src/app/components/employee/employee-list.component.html:37:30:
+      37 │               <td>{{ employee.DATEHIRED | date:'short' }}</td>
+         ╵                               ~~~~~~~~~
+
+  Error occurs in the template of component EmployeeListComponent.
+
+    src/app/components/employee/employee-list.component.ts:11:15:
+      11 │   templateUrl: './employee-list.component.html',
+         ╵                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] TS2551: Property 'EMPLOYEEID' does not exist on type 'Employee'. Did you mean 'EMPLOYID'? [plugin angular-compiler]
+
+    src/app/components/employee/employee-list.component.html:39:62:
+      39 │ ...        <a [routerLink]="['/employees/edit', employee.EMPLOYEEID]"
+         ╵                                                          ~~~~~~~~~~
+
+  Error occurs in the template of component EmployeeListComponent.
+
+    src/app/components/employee/employee-list.component.ts:11:15:
+      11 │   templateUrl: './employee-list.component.html',
+         ╵                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] TS2551: Property 'EMPLOYEEID' does not exist on type 'Employee'. Did you mean 'EMPLOYID'? [plugin angular-compiler]
+
+    src/app/components/employee/employee-list.component.html:43:57:
+      43 │ ...            <button (click)="deleteEmployee(employee.EMPLOYEEID!)"
+         ╵                                                         ~~~~~~~~~~
+
+  Error occurs in the template of component EmployeeListComponent.
+
+    src/app/components/employee/employee-list.component.ts:11:15:
+      11 │   templateUrl: './employee-list.component.html',
+         ╵                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] TS2339: Property 'LEAVEDETAILS' does not exist on type 'LeaveType'. [plugin angular-compiler]
+
+    src/app/components/leave-type/leave-type-form.component.html:25:43:
+      25 │                     [(ngModel)]="leaveType.LEAVEDETAILS"></textarea>
+         ╵                                            ~~~~~~~~~~~~
+
+  Error occurs in the template of component LeaveTypeFormComponent.
+
+    src/app/components/leave-type/leave-type-form.component.ts:12:15:
+      12 │   templateUrl: './leave-type-form.component.html',
+         ╵                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] TS2339: Property 'LEAVEDETAILS' does not exist on type 'LeaveType'. [plugin angular-compiler]
+
+    src/app/components/leave-type/leave-type-form.component.html:25:43:
+      25 │                     [(ngModel)]="leaveType.LEAVEDETAILS"></textarea>
+         ╵                                            ~~~~~~~~~~~~
+
+  Error occurs in the template of component LeaveTypeFormComponent.
+
+    src/app/components/leave-type/leave-type-form.component.ts:12:15:
+      12 │   templateUrl: './leave-type-form.component.html',
+         ╵                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] TS2353: Object literal may only specify known properties, and 'LEAVEDETAILS' does not exist in type 'LeaveType'. [plugin angular-compiler]
+
+    src/app/components/leave-type/leave-type-form.component.ts:18:4:
+      18 │     LEAVEDETAILS: ''
+         ╵     ~~~~~~~~~~~~
+
+
+✘ [ERROR] TS2339: Property 'LEAVEDETAILS' does not exist on type 'LeaveType'. [plugin angular-compiler]
+
+    src/app/components/leave-type/leave-type-list.component.html:29:31:
+      29 │               <td>{{ leaveType.LEAVEDETAILS }}</td>
+         ╵                                ~~~~~~~~~~~~
+
+  Error occurs in the template of component LeaveTypeListComponent.
+
+    src/app/components/leave-type/leave-type-list.component.ts:11:15:
+      11 │   templateUrl: './leave-type-list.component.html',
+         ╵                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] TS2339: Property 'EMPID' does not exist on type 'Leave'. [plugin angular-compiler]
+
+    src/app/components/leave/leave-form.component.html:16:31:
+      16 │             [(ngModel)]="leave.EMPID"
+         ╵                                ~~~~~
+
+  Error occurs in the template of component LeaveFormComponent.
+
+    src/app/components/leave/leave-form.component.ts:12:15:
+      12 │   templateUrl: './leave-form.component.html',
+         ╵                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] TS2339: Property 'EMPID' does not exist on type 'Leave'. [plugin angular-compiler]
+
+    src/app/components/leave/leave-form.component.html:16:31:
+      16 │             [(ngModel)]="leave.EMPID"
+         ╵                                ~~~~~
+
+  Error occurs in the template of component LeaveFormComponent.
+
+    src/app/components/leave/leave-form.component.ts:12:15:
+      12 │   templateUrl: './leave-form.component.html',
+         ╵                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] TS2339: Property 'LEAVETYPE' does not exist on type 'Leave'. [plugin angular-compiler]
+
+    src/app/components/leave/leave-form.component.html:31:31:
+      31 │             [(ngModel)]="leave.LEAVETYPE"
+         ╵                                ~~~~~~~~~
+
+  Error occurs in the template of component LeaveFormComponent.
+
+    src/app/components/leave/leave-form.component.ts:12:15:
+      12 │   templateUrl: './leave-form.component.html',
+         ╵                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] TS2339: Property 'LEAVETYPE' does not exist on type 'Leave'. [plugin angular-compiler]
+
+    src/app/components/leave/leave-form.component.html:31:31:
+      31 │             [(ngModel)]="leave.LEAVETYPE"
+         ╵                                ~~~~~~~~~
+
+  Error occurs in the template of component LeaveFormComponent.
+
+    src/app/components/leave/leave-form.component.ts:12:15:
+      12 │   templateUrl: './leave-form.component.html',
+         ╵                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] TS2339: Property 'STARTDATE' does not exist on type 'Leave'. [plugin angular-compiler]
+
+    src/app/components/leave/leave-form.component.html:49:35:
+      49 │                 [(ngModel)]="leave.STARTDATE"
+         ╵                                    ~~~~~~~~~
+
+  Error occurs in the template of component LeaveFormComponent.
+
+    src/app/components/leave/leave-form.component.ts:12:15:
+      12 │   templateUrl: './leave-form.component.html',
+         ╵                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] TS2339: Property 'STARTDATE' does not exist on type 'Leave'. [plugin angular-compiler]
+
+    src/app/components/leave/leave-form.component.html:49:35:
+      49 │                 [(ngModel)]="leave.STARTDATE"
+         ╵                                    ~~~~~~~~~
+
+  Error occurs in the template of component LeaveFormComponent.
+
+    src/app/components/leave/leave-form.component.ts:12:15:
+      12 │   templateUrl: './leave-form.component.html',
+         ╵                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] TS2339: Property 'ENDDATE' does not exist on type 'Leave'. [plugin angular-compiler]
+
+    src/app/components/leave/leave-form.component.html:61:35:
+      61 │                 [(ngModel)]="leave.ENDDATE"
+         ╵                                    ~~~~~~~
+
+  Error occurs in the template of component LeaveFormComponent.
+
+    src/app/components/leave/leave-form.component.ts:12:15:
+      12 │   templateUrl: './leave-form.component.html',
+         ╵                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] TS2339: Property 'ENDDATE' does not exist on type 'Leave'. [plugin angular-compiler]
+
+    src/app/components/leave/leave-form.component.html:61:35:
+      61 │                 [(ngModel)]="leave.ENDDATE"
+         ╵                                    ~~~~~~~
+
+  Error occurs in the template of component LeaveFormComponent.
+
+    src/app/components/leave/leave-form.component.ts:12:15:
+      12 │   templateUrl: './leave-form.component.html',
+         ╵                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] TS2339: Property 'STATUS' does not exist on type 'Leave'. [plugin angular-compiler]
+
+    src/app/components/leave/leave-form.component.html:84:31:
+      84 │             [(ngModel)]="leave.STATUS">
+         ╵                                ~~~~~~
+
+  Error occurs in the template of component LeaveFormComponent.
+
+    src/app/components/leave/leave-form.component.ts:12:15:
+      12 │   templateUrl: './leave-form.component.html',
+         ╵                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] TS2339: Property 'STATUS' does not exist on type 'Leave'. [plugin angular-compiler]
+
+    src/app/components/leave/leave-form.component.html:84:31:
+      84 │             [(ngModel)]="leave.STATUS">
+         ╵                                ~~~~~~
+
+  Error occurs in the template of component LeaveFormComponent.
+
+    src/app/components/leave/leave-form.component.ts:12:15:
+      12 │   templateUrl: './leave-form.component.html',
+         ╵                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] TS2353: Object literal may only specify known properties, and 'EMPID' does not exist in type 'Leave'. [plugin angular-compiler]
+
+    src/app/components/leave/leave-form.component.ts:17:4:
+      17 │     EMPID: 0,
+         ╵     ~~~~~
+
+
+✘ [ERROR] TS2339: Property 'FNAME' does not exist on type 'Leave'. [plugin angular-compiler]
+
+    src/app/components/leave/leave-list.component.html:31:27:
+      31 │               <td>{{ leave.FNAME }} {{ leave.LNAME }}</td>
+         ╵                            ~~~~~
+
+  Error occurs in the template of component LeaveListComponent.
+
+    src/app/components/leave/leave-list.component.ts:11:15:
+      11 │   templateUrl: './leave-list.component.html',
+         ╵                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] TS2339: Property 'LNAME' does not exist on type 'Leave'. [plugin angular-compiler]
+
+    src/app/components/leave/leave-list.component.html:31:45:
+      31 │               <td>{{ leave.FNAME }} {{ leave.LNAME }}</td>
+         ╵                                              ~~~~~
+
+  Error occurs in the template of component LeaveListComponent.
+
+    src/app/components/leave/leave-list.component.ts:11:15:
+      11 │   templateUrl: './leave-list.component.html',
+         ╵                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] TS2339: Property 'LEAVETYPE' does not exist on type 'Leave'. [plugin angular-compiler]
+
+    src/app/components/leave/leave-list.component.html:32:27:
+      32 │               <td>{{ leave.LEAVETYPE }}</td>
+         ╵                            ~~~~~~~~~
+
+  Error occurs in the template of component LeaveListComponent.
+
+    src/app/components/leave/leave-list.component.ts:11:15:
+      11 │   templateUrl: './leave-list.component.html',
+         ╵                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] TS2339: Property 'STARTDATE' does not exist on type 'Leave'. [plugin angular-compiler]
+
+    src/app/components/leave/leave-list.component.html:33:27:
+      33 │               <td>{{ leave.STARTDATE | date:'short' }}</td>
+         ╵                            ~~~~~~~~~
+
+  Error occurs in the template of component LeaveListComponent.
+
+    src/app/components/leave/leave-list.component.ts:11:15:
+      11 │   templateUrl: './leave-list.component.html',
+         ╵                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] TS2339: Property 'ENDDATE' does not exist on type 'Leave'. [plugin angular-compiler]
+
+    src/app/components/leave/leave-list.component.html:34:27:
+      34 │               <td>{{ leave.ENDDATE | date:'short' }}</td>
+         ╵                            ~~~~~~~
+
+  Error occurs in the template of component LeaveListComponent.
+
+    src/app/components/leave/leave-list.component.ts:11:15:
+      11 │   templateUrl: './leave-list.component.html',
+         ╵                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] TS2551: Property 'NUMOFDAYS' does not exist on type 'Leave'. Did you mean 'NODAYS'? [plugin angular-compiler]
+
+    src/app/components/leave/leave-list.component.html:35:27:
+      35 │               <td>{{ leave.NUMOFDAYS }}</td>
+         ╵                            ~~~~~~~~~
+
+  Error occurs in the template of component LeaveListComponent.
+
+    src/app/components/leave/leave-list.component.ts:11:15:
+      11 │   templateUrl: './leave-list.component.html',
+         ╵                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] TS2339: Property 'approveLeave' does not exist on type 'ApiService'. [plugin angular-compiler]
+
+    src/app/components/leave/leave-list.component.ts:53:22:
+      53 │       this.apiService.approveLeave(id).subscribe({
+         ╵                       ~~~~~~~~~~~~
+
+
+✘ [ERROR] TS7006: Parameter 'response' implicitly has an 'any' type. [plugin angular-compiler]
+
+    src/app/components/leave/leave-list.component.ts:54:15:
+      54 │         next: (response) => {
+         ╵                ~~~~~~~~
+
+
+✘ [ERROR] TS7006: Parameter 'error' implicitly has an 'any' type. [plugin angular-compiler]
+
+    src/app/components/leave/leave-list.component.ts:57:16:
+      57 │         error: (error) => {
+         ╵                 ~~~~~
+
+
+✘ [ERROR] TS2339: Property 'rejectLeave' does not exist on type 'ApiService'. [plugin angular-compiler]
+
+    src/app/components/leave/leave-list.component.ts:66:22:
+      66 │       this.apiService.rejectLeave(id).subscribe({
+         ╵                       ~~~~~~~~~~~
+
+
+✘ [ERROR] TS7006: Parameter 'response' implicitly has an 'any' type. [plugin angular-compiler]
+
+    src/app/components/leave/leave-list.component.ts:67:15:
+      67 │         next: (response) => {
+         ╵                ~~~~~~~~
+
+
+✘ [ERROR] TS7006: Parameter 'error' implicitly has an 'any' type. [plugin angular-compiler]
+
+    src/app/components/leave/leave-list.component.ts:70:16:
+      70 │         error: (error) => {
+         ╵                 ~~~~~
+
+
+✘ [ERROR] TS2305: Module '"./app/app"' has no exported member 'App'. [plugin angular-compiler]
+
+    src/main.ts:3:9:
+      3 │ import { App } from './app/app';
+        ╵          ~~~
+
+
+Watch mode enabled. Watching for file changes...
