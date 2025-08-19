@@ -80,5 +80,21 @@ export const routes: Routes = [
   {
     path: 'leave-types/edit/:id',
     loadComponent: () => import('./components/leave-type/leave-type-form.component').then(m => m.LeaveTypeFormComponent)
+  },
+  {
+    path: 'reports',
+    loadComponent: () => import('./components/reports/reports.component').then(m => m.ReportsComponent)
+  },
+  {
+    path: 'users',
+    loadComponent: () => import('./components/users/users.component').then(m => m.UsersComponent)
+  },
+  {
+    path: 'login',
+    loadComponent: () => import('./components/auth/login.component').then(m => m.LoginComponent)
+  },
+  {
+    path: 'reset-password',
+    loadComponent: () => import('./components/auth/reset-password.component').then(m => m.ResetPasswordComponent)
   }
 ];

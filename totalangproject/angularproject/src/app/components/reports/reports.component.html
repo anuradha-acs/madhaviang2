@@ -1,0 +1,94 @@
+
+<div class="reports">
+  <div class="d-sm-flex align-items-center justify-content-between mb-4">
+    <h1 class="h3 mb-0 text-gray-800">Reports</h1>
+    <button (click)="exportReport()" class="d-none d-sm-inline-block btn btn-sm btn-success shadow-sm" [disabled]="reportData.length === 0">
+      <i class="fas fa-download fa-sm text-white-50"></i> Export Report
+    </button>
+  </div>
+
+  <div class="card shadow mb-4">
+    <div class="card-header py-3">
+      <h6 class="m-0 font-weight-bold text-primary">Generate Reports</h6>
+    </div>
+    <div class="card-body">
+      <form (ngSubmit)="generateReport()" #reportForm="ngForm">
+        <div class="row">
+          <div class="col-md-3">
+            <div class="form-group">
+              <label for="reportType">Report Type</label>
+              <select class="form-control" id="reportType" name="reportType" [(ngModel)]="reportType" required>
+                <option value="employee">Employee Report</option>
+                <option value="leave">Leave Report</option>
+                <option value="department">Department Report</option>
+                <option value="company">Company Report</option>
+              </select>
+            </div>
+          </div>
+          <div class="col-md-3">
+            <div class="form-group">
+              <label for="dateFrom">Date From</label>
+              <input type="date" class="form-control" id="dateFrom" name="dateFrom" [(ngModel)]="dateFrom">
+            </div>
+          </div>
+          <div class="col-md-3">
+            <div class="form-group">
+              <label for="dateTo">Date To</label>
+              <input type="date" class="form-control" id="dateTo" name="dateTo" [(ngModel)]="dateTo">
+            </div>
+          </div>
+          <div class="col-md-3">
+            <div class="form-group">
+              <label>&nbsp;</label>
+              <button type="submit" class="btn btn-primary form-control" [disabled]="loading">
+                <i class="fas fa-chart-bar"></i> {{ loading ? 'Generating...' : 'Generate Report' }}
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="row">
+          <div class="col-md-6">
+            <div class="form-group">
+              <label for="companyId">Filter by Company</label>
+              <select class="form-control" id="companyId" name="companyId" [(ngModel)]="companyId">
+                <option value="">All Companies</option>
+                <option *ngFor="let company of companies" [value]="company.COMPANYID">{{company.COMPANYNAME}}</option>
+              </select>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="form-group">
+              <label for="departmentId">Filter by Department</label>
+              <select class="form-control" id="departmentId" name="departmentId" [(ngModel)]="departmentId">
+                <option value="">All Departments</option>
+                <option *ngFor="let dept of departments" [value]="dept.DEPARTMENTID">{{dept.DEPARTMENT}}</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="card shadow mb-4" *ngIf="reportData.length > 0">
+    <div class="card-header py-3">
+      <h6 class="m-0 font-weight-bold text-primary">Report Results</h6>
+    </div>
+    <div class="card-body">
+      <div class="table-responsive">
+        <table class="table table-bordered" id="dataTable" width="100%" cellspacing="0">
+          <thead>
+            <tr>
+              <th *ngFor="let header of reportData[0] | keyvalue">{{header.key}}</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let row of reportData">
+              <td *ngFor="let cell of row | keyvalue">{{cell.value}}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>

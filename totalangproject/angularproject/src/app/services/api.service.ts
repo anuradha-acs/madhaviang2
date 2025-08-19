@@ -158,42 +158,39 @@ export class ApiService {
     return this.http.get<any>(url);
   }
 
-  // Users Management
+  // Reports
+  generateReport(params: any): Observable<any> {
+    return this.http.post(`${this.apiUrl}/reports.php`, params);
+  }
+
+  // Users
   getUsers(): Observable<any[]> {
     return this.http.get<any[]>(`${this.apiUrl}/users.php`);
   }
 
   getUser(id: number): Observable<any> {
-    return this.http.get<any>(`${this.apiUrl}/users.php?id=${id}`);
+    return this.http.get(`${this.apiUrl}/users.php?id=${id}`);
   }
 
   createUser(user: any): Observable<any> {
-    return this.http.post<any>(`${this.apiUrl}/users.php`, user);
+    return this.http.post(`${this.apiUrl}/users.php`, user);
   }
 
   updateUser(id: number, user: any): Observable<any> {
-    return this.http.put<any>(`${this.apiUrl}/users.php?id=${id}`, user);
+    return this.http.put(`${this.apiUrl}/users.php?id=${id}`, user);
   }
 
   deleteUser(id: number): Observable<any> {
-    return this.http.delete<any>(`${this.apiUrl}/users.php?id=${id}`);
-  }
-
-  changePassword(id: number, newPassword: string): Observable<any> {
-    return this.http.post<any>(`${this.apiUrl}/users.php?id=${id}&action=change-password`, { newPassword });
-  }
-
-  toggleUserStatus(id: number): Observable<any> {
-    return this.http.post<any>(`${this.apiUrl}/users.php?id=${id}&action=toggle-status`, {});
+    return this.http.delete(`${this.apiUrl}/users.php?id=${id}`);
   }
 
   // Settings
   getSettings(): Observable<any> {
-    return this.http.get<any>(`${this.apiUrl}/settings.php`);
+    return this.http.get(`${this.apiUrl}/settings.php`);
   }
 
   updateSettings(settings: any): Observable<any> {
-    return this.http.post<any>(`${this.apiUrl}/settings.php`, settings);
+    return this.http.put(`${this.apiUrl}/settings.php`, settings);
   }
 
   createBackup(): Observable<any> {
