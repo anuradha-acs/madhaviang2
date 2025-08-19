@@ -2,3 +2,15 @@ modules = ["php-8.2", "web"]
 
 [nix]
 channel = "stable-25_05"
+
+[workflows]
+runButton = "Start Angular App"
+
+[[workflows.workflow]]
+name = "Start Angular App"
+author = 46624336
+mode = "sequential"
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "cd totalangproject/angularproject && npm start -- --host 0.0.0.0 --port 5000"
