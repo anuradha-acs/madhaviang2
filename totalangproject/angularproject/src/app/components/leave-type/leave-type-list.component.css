@@ -1,0 +1,17 @@
+
+.btn {
+  margin: 2px;
+}
+
+.card {
+  border-radius: 0.35rem;
+}
+
+.text-gray-800 {
+  color: #5a5c69 !important;
+}
+
+.table th {
+  background-color: #f8f9fc;
+  font-weight: 600;
+}

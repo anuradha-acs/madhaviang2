@@ -1,12 +1,11 @@
-
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { Company } from '../models/company.model';
 import { Department } from '../models/department.model';
 import { Employee } from '../models/employee.model';
-import { Leave } from '../models/leave.model';
 import { LeaveType } from '../models/leave-type.model';
+import { Leave } from '../models/leave.model';
 
 @Injectable({
   providedIn: 'root'
@@ -85,6 +84,27 @@ export class ApiService {
     return this.http.delete(`${this.apiUrl}/employee.php?id=${id}`);
   }
 
+  // LeaveType CRUD operations
+  getLeaveTypes(): Observable<LeaveType[]> {
+    return this.http.get<LeaveType[]>(`${this.apiUrl}/leavetype.php`);
+  }
+
+  getLeaveType(id: number): Observable<LeaveType> {
+    return this.http.get<LeaveType>(`${this.apiUrl}/leavetype.php?id=${id}`);
+  }
+
+  createLeaveType(leaveType: LeaveType): Observable<any> {
+    return this.http.post(`${this.apiUrl}/leavetype.php`, leaveType, this.httpOptions);
+  }
+
+  updateLeaveType(id: number, leaveType: LeaveType): Observable<any> {
+    return this.http.put(`${this.apiUrl}/leavetype.php?id=${id}`, leaveType, this.httpOptions);
+  }
+
+  deleteLeaveType(id: number): Observable<any> {
+    return this.http.delete(`${this.apiUrl}/leavetype.php?id=${id}`);
+  }
+
   // Leave CRUD operations
   getLeaves(): Observable<Leave[]> {
     return this.http.get<Leave[]>(`${this.apiUrl}/leave.php`);
@@ -106,24 +126,11 @@ export class ApiService {
     return this.http.delete(`${this.apiUrl}/leave.php?id=${id}`);
   }
 
-  // LeaveType CRUD operations
-  getLeaveTypes(): Observable<LeaveType[]> {
-    return this.http.get<LeaveType[]>(`${this.apiUrl}/leavetype.php`);
+  approveLeave(id: number): Observable<any> {
+    return this.http.post(`${this.apiUrl}/leave.php?id=${id}&action=approve`, null, this.httpOptions);
   }
 
-  getLeaveType(id: number): Observable<LeaveType> {
-    return this.http.get<LeaveType>(`${this.apiUrl}/leavetype.php?id=${id}`);
-  }
-
-  createLeaveType(leaveType: LeaveType): Observable<any> {
-    return this.http.post(`${this.apiUrl}/leavetype.php`, leaveType, this.httpOptions);
-  }
-
-  updateLeaveType(id: number, leaveType: LeaveType): Observable<any> {
-    return this.http.put(`${this.apiUrl}/leavetype.php?id=${id}`, leaveType, this.httpOptions);
-  }
-
-  deleteLeaveType(id: number): Observable<any> {
-    return this.http.delete(`${this.apiUrl}/leavetype.php?id=${id}`);
+  rejectLeave(id: number): Observable<any> {
+    return this.http.post(`${this.apiUrl}/leave.php?id=${id}&action=reject`, null, this.httpOptions);
   }
 }

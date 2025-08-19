@@ -1,0 +1,46 @@
+
+.btn {
+  margin: 1px;
+}
+
+.btn-group .btn {
+  margin: 0;
+}
+
+.card {
+  border-radius: 0.35rem;
+}
+
+.text-gray-800 {
+  color: #5a5c69 !important;
+}
+
+.table th {
+  background-color: #f8f9fc;
+  font-weight: 600;
+}
+
+.badge {
+  font-size: 0.75em;
+  padding: 0.25em 0.5em;
+}
+
+.badge-success {
+  background-color: #1cc88a;
+  color: white;
+}
+
+.badge-danger {
+  background-color: #e74a3b;
+  color: white;
+}
+
+.badge-warning {
+  background-color: #f6c23e;
+  color: #333;
+}
+
+.badge-secondary {
+  background-color: #858796;
+  color: white;
+}

@@ -1,70 +1,79 @@
-
 import { Routes } from '@angular/router';
+import { DashboardComponent } from './components/dashboard/dashboard.component';
+import { CompanyListComponent } from './components/company/company-list.component';
+import { CompanyFormComponent } from './components/company/company-form.component';
+import { DepartmentListComponent } from './components/department/department-list.component';
+import { EmployeeListComponent } from './components/employee/employee-list.component';
+import { EmployeeFormComponent } from './components/employee/employee-form.component';
+import { LeaveTypeListComponent } from './components/leave-type/leave-type-list.component';
+import { LeaveTypeFormComponent } from './components/leave-type/leave-type-form.component';
+import { LeaveListComponent } from './components/leave/leave-list.component';
+import { LeaveFormComponent } from './components/leave/leave-form.component';
 
 export const routes: Routes = [
   { path: '', redirectTo: '/dashboard', pathMatch: 'full' },
-  { 
-    path: 'dashboard', 
+  {
+    path: 'dashboard',
     loadComponent: () => import('./components/dashboard/dashboard.component').then(m => m.DashboardComponent)
   },
-  { 
-    path: 'companies', 
+  {
+    path: 'companies',
     loadComponent: () => import('./components/company/company-list.component').then(m => m.CompanyListComponent)
   },
-  { 
-    path: 'companies/add', 
+  {
+    path: 'companies/add',
     loadComponent: () => import('./components/company/company-form.component').then(m => m.CompanyFormComponent)
   },
-  { 
-    path: 'companies/edit/:id', 
+  {
+    path: 'companies/edit/:id',
     loadComponent: () => import('./components/company/company-form.component').then(m => m.CompanyFormComponent)
   },
-  { 
-    path: 'departments', 
+  {
+    path: 'departments',
     loadComponent: () => import('./components/department/department-list.component').then(m => m.DepartmentListComponent)
   },
-  { 
-    path: 'departments/add', 
+  {
+    path: 'departments/add',
     loadComponent: () => import('./components/department/department-form.component').then(m => m.DepartmentFormComponent)
   },
-  { 
-    path: 'departments/edit/:id', 
+  {
+    path: 'departments/edit/:id',
     loadComponent: () => import('./components/department/department-form.component').then(m => m.DepartmentFormComponent)
   },
-  { 
-    path: 'employees', 
+  {
+    path: 'employees',
     loadComponent: () => import('./components/employee/employee-list.component').then(m => m.EmployeeListComponent)
   },
-  { 
-    path: 'employees/add', 
+  {
+    path: 'employees/add',
     loadComponent: () => import('./components/employee/employee-form.component').then(m => m.EmployeeFormComponent)
   },
-  { 
-    path: 'employees/edit/:id', 
+  {
+    path: 'employees/edit/:id',
     loadComponent: () => import('./components/employee/employee-form.component').then(m => m.EmployeeFormComponent)
   },
-  { 
-    path: 'leaves', 
+  {
+    path: 'leaves',
     loadComponent: () => import('./components/leave/leave-list.component').then(m => m.LeaveListComponent)
   },
-  { 
-    path: 'leaves/add', 
+  {
+    path: 'leaves/add',
     loadComponent: () => import('./components/leave/leave-form.component').then(m => m.LeaveFormComponent)
   },
-  { 
-    path: 'leaves/edit/:id', 
+  {
+    path: 'leaves/edit/:id',
     loadComponent: () => import('./components/leave/leave-form.component').then(m => m.LeaveFormComponent)
   },
-  { 
-    path: 'leave-types', 
+  {
+    path: 'leave-types',
     loadComponent: () => import('./components/leave-type/leave-type-list.component').then(m => m.LeaveTypeListComponent)
   },
-  { 
-    path: 'leave-types/add', 
+  {
+    path: 'leave-types/add',
     loadComponent: () => import('./components/leave-type/leave-type-form.component').then(m => m.LeaveTypeFormComponent)
   },
-  { 
-    path: 'leave-types/edit/:id', 
+  {
+    path: 'leave-types/edit/:id',
     loadComponent: () => import('./components/leave-type/leave-type-form.component').then(m => m.LeaveTypeFormComponent)
   }
 ];

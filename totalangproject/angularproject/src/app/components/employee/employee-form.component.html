@@ -1,0 +1,96 @@
+
+<div class="employee-form">
+  <div class="d-sm-flex align-items-center justify-content-between mb-4">
+    <h1 class="h3 mb-0 text-gray-800">{{ isEditMode ? 'Edit' : 'Add' }} Employee</h1>
+    <a routerLink="/employees" class="d-none d-sm-inline-block btn btn-sm btn-secondary shadow-sm">
+      <i class="fas fa-arrow-left fa-sm text-white-50"></i> Back to List
+    </a>
+  </div>
+
+  <div class="card shadow mb-4">
+    <div class="card-header py-3">
+      <h6 class="m-0 font-weight-bold text-primary">Employee Information</h6>
+    </div>
+    <div class="card-body">
+      <form #employeeForm="ngForm" (ngSubmit)="onSubmit()">
+        <div class="row">
+          <div class="col-md-4">
+            <div class="form-group">
+              <label for="fname">First Name *</label>
+              <input type="text" class="form-control" id="fname" name="fname"
+                     [(ngModel)]="employee.FNAME" required>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="form-group">
+              <label for="mname">Middle Name</label>
+              <input type="text" class="form-control" id="mname" name="mname"
+                     [(ngModel)]="employee.MNAME">
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="form-group">
+              <label for="lname">Last Name *</label>
+              <input type="text" class="form-control" id="lname" name="lname"
+                     [(ngModel)]="employee.LNAME" required>
+            </div>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="col-md-6">
+            <div class="form-group">
+              <label for="position">Position *</label>
+              <input type="text" class="form-control" id="position" name="position"
+                     [(ngModel)]="employee.POSITION" required>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="form-group">
+              <label for="department">Department *</label>
+              <select class="form-control" id="department" name="department"
+                      [(ngModel)]="employee.DEPARTMENTID" required>
+                <option value="">Select Department</option>
+                <option *ngFor="let dept of departments" [value]="dept.DEPARTMENTID">
+                  {{ dept.DEPARTMENT }}
+                </option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="col-md-6">
+            <div class="form-group">
+              <label for="contact">Contact Number</label>
+              <input type="text" class="form-control" id="contact" name="contact"
+                     [(ngModel)]="employee.CONTACTNO">
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="form-group">
+              <label for="datehired">Date Hired</label>
+              <input type="date" class="form-control" id="datehired" name="datehired"
+                     [(ngModel)]="employee.DATEHIRED">
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="address">Address</label>
+          <textarea class="form-control" id="address" name="address" rows="3"
+                    [(ngModel)]="employee.ADDRESS"></textarea>
+        </div>
+
+        <div class="form-group">
+          <button type="submit" class="btn btn-primary" [disabled]="!employeeForm.form.valid || saving">
+            <i class="fas fa-save"></i> {{ saving ? 'Saving...' : 'Save' }}
+          </button>
+          <button type="button" class="btn btn-secondary ml-2" (click)="onCancel()">
+            <i class="fas fa-times"></i> Cancel
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

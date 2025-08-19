@@ -1,0 +1,39 @@
+
+<div class="leave-type-form">
+  <div class="d-sm-flex align-items-center justify-content-between mb-4">
+    <h1 class="h3 mb-0 text-gray-800">{{ isEditMode ? 'Edit' : 'Add' }} Leave Type</h1>
+    <a routerLink="/leave-types" class="d-none d-sm-inline-block btn btn-sm btn-secondary shadow-sm">
+      <i class="fas fa-arrow-left fa-sm text-white-50"></i> Back to List
+    </a>
+  </div>
+
+  <div class="card shadow mb-4">
+    <div class="card-header py-3">
+      <h6 class="m-0 font-weight-bold text-primary">Leave Type Information</h6>
+    </div>
+    <div class="card-body">
+      <form #leaveTypeForm="ngForm" (ngSubmit)="onSubmit()">
+        <div class="form-group">
+          <label for="leavetype">Leave Type *</label>
+          <input type="text" class="form-control" id="leavetype" name="leavetype"
+                 [(ngModel)]="leaveType.LEAVETYPE" required>
+        </div>
+
+        <div class="form-group">
+          <label for="details">Description</label>
+          <textarea class="form-control" id="details" name="details" rows="4"
+                    [(ngModel)]="leaveType.LEAVEDETAILS"></textarea>
+        </div>
+
+        <div class="form-group">
+          <button type="submit" class="btn btn-primary" [disabled]="!leaveTypeForm.form.valid || saving">
+            <i class="fas fa-save"></i> {{ saving ? 'Saving...' : 'Save' }}
+          </button>
+          <button type="button" class="btn btn-secondary ml-2" (click)="onCancel()">
+            <i class="fas fa-times"></i> Cancel
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

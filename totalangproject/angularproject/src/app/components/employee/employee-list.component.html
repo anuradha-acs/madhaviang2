@@ -1,0 +1,58 @@
+
+<div class="employee-list">
+  <div class="d-sm-flex align-items-center justify-content-between mb-4">
+    <h1 class="h3 mb-0 text-gray-800">Employees</h1>
+    <a routerLink="/employees/add" class="d-none d-sm-inline-block btn btn-sm btn-primary shadow-sm">
+      <i class="fas fa-plus fa-sm text-white-50"></i> Add New Employee
+    </a>
+  </div>
+
+  <div class="card shadow mb-4">
+    <div class="card-header py-3">
+      <h6 class="m-0 font-weight-bold text-primary">Employee List</h6>
+    </div>
+    <div class="card-body">
+      <div class="table-responsive">
+        <table class="table table-bordered" width="100%" cellspacing="0">
+          <thead>
+            <tr>
+              <th>Employee No</th>
+              <th>Name</th>
+              <th>Position</th>
+              <th>Department</th>
+              <th>Company</th>
+              <th>Contact</th>
+              <th>Date Hired</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let employee of employees">
+              <td>{{ employee.EmpNo }}</td>
+              <td>{{ employee.FNAME }} {{ employee.LNAME }}</td>
+              <td>{{ employee.POSITION }}</td>
+              <td>{{ employee.DEPARTMENT }}</td>
+              <td>{{ employee.COMPANY }}</td>
+              <td>{{ employee.CONTACTNO }}</td>
+              <td>{{ employee.DATEHIRED | date:'short' }}</td>
+              <td>
+                <a [routerLink]="['/employees/edit', employee.EMPLOYEEID]" 
+                   class="btn btn-sm btn-primary mr-2">
+                  <i class="fas fa-edit"></i> Edit
+                </a>
+                <button (click)="deleteEmployee(employee.EMPLOYEEID!)" 
+                        class="btn btn-sm btn-danger"
+                        [disabled]="deleting">
+                  <i class="fas fa-trash"></i> Delete
+                </button>
+              </td>
+            </tr>
+            <tr *ngIf="employees.length === 0">
+              <td colspan="8" class="text-center">No employees found</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
