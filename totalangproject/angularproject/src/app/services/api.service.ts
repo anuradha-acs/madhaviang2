@@ -12,6 +12,7 @@ import { LeaveType } from '../models/leave-type.model';
 })
 export class ApiService {
   private baseUrl = 'Api';
+  private apiUrl = 'Api'; // Assuming apiUrl is intended to be the same as baseUrl
 
   constructor(private http: HttpClient) { }
 
@@ -93,23 +94,23 @@ export class ApiService {
 
   // Leave Type methods
   getLeaveTypes(): Observable<LeaveType[]> {
-    return this.http.get<LeaveType[]>(`${this.baseUrl}/leave-type.php`);
+    return this.http.get<LeaveType[]>(`${this.apiUrl}/leave-type.php`);
   }
 
   getLeaveType(id: number): Observable<LeaveType> {
-    return this.http.get<LeaveType>(`${this.baseUrl}/leave-type.php?id=${id}`);
+    return this.http.get<LeaveType>(`${this.apiUrl}/leave-type.php?id=${id}`);
   }
 
   createLeaveType(leaveType: LeaveType): Observable<any> {
-    return this.http.post(`${this.baseUrl}/leave-type.php`, leaveType);
+    return this.http.post<any>(`${this.apiUrl}/leave-type.php`, leaveType);
   }
 
   updateLeaveType(id: number, leaveType: LeaveType): Observable<any> {
-    return this.http.put(`${this.baseUrl}/leave-type.php?id=${id}`, leaveType);
+    return this.http.put<any>(`${this.apiUrl}/leave-type.php?id=${id}`, leaveType);
   }
 
   deleteLeaveType(id: number): Observable<any> {
-    return this.http.delete(`${this.baseUrl}/leave-type.php?id=${id}`);
+    return this.http.delete<any>(`${this.apiUrl}/leave-type.php?id=${id}`);
   }
 
   // Leave methods
@@ -136,5 +137,70 @@ export class ApiService {
   // Dashboard/Statistics methods
   getDashboardStats(): Observable<any> {
     return this.http.get(`${this.baseUrl}/dashboard.php`);
+  }
+
+  // Reports
+  getReports(): Observable<any> {
+    return this.http.get<any>(`${this.apiUrl}/reports.php`);
+  }
+
+  getLeavesSummary(year?: string): Observable<any> {
+    const url = year ? `${this.apiUrl}/reports.php?action=leave-summary&year=${year}` : `${this.apiUrl}/reports.php?action=leave-summary`;
+    return this.http.get<any>(url);
+  }
+
+  getDepartmentStats(): Observable<any> {
+    return this.http.get<any>(`${this.apiUrl}/reports.php?action=department-stats`);
+  }
+
+  getMonthlyLeaves(year?: string): Observable<any> {
+    const url = year ? `${this.apiUrl}/reports.php?action=monthly-leaves&year=${year}` : `${this.apiUrl}/reports.php?action=monthly-leaves`;
+    return this.http.get<any>(url);
+  }
+
+  // Users Management
+  getUsers(): Observable<any[]> {
+    return this.http.get<any[]>(`${this.apiUrl}/users.php`);
+  }
+
+  getUser(id: number): Observable<any> {
+    return this.http.get<any>(`${this.apiUrl}/users.php?id=${id}`);
+  }
+
+  createUser(user: any): Observable<any> {
+    return this.http.post<any>(`${this.apiUrl}/users.php`, user);
+  }
+
+  updateUser(id: number, user: any): Observable<any> {
+    return this.http.put<any>(`${this.apiUrl}/users.php?id=${id}`, user);
+  }
+
+  deleteUser(id: number): Observable<any> {
+    return this.http.delete<any>(`${this.apiUrl}/users.php?id=${id}`);
+  }
+
+  changePassword(id: number, newPassword: string): Observable<any> {
+    return this.http.post<any>(`${this.apiUrl}/users.php?id=${id}&action=change-password`, { newPassword });
+  }
+
+  toggleUserStatus(id: number): Observable<any> {
+    return this.http.post<any>(`${this.apiUrl}/users.php?id=${id}&action=toggle-status`, {});
+  }
+
+  // Settings
+  getSettings(): Observable<any> {
+    return this.http.get<any>(`${this.apiUrl}/settings.php`);
+  }
+
+  updateSettings(settings: any): Observable<any> {
+    return this.http.post<any>(`${this.apiUrl}/settings.php`, settings);
+  }
+
+  createBackup(): Observable<any> {
+    return this.http.get<any>(`${this.apiUrl}/settings.php?action=backup`);
+  }
+
+  restoreBackup(file: any): Observable<any> {
+    return this.http.post<any>(`${this.apiUrl}/settings.php?action=restore`, file);
   }
 }
