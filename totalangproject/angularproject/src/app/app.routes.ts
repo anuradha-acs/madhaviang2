@@ -3,15 +3,20 @@ import { DashboardComponent } from './components/dashboard/dashboard.component';
 import { CompanyListComponent } from './components/company/company-list.component';
 import { CompanyFormComponent } from './components/company/company-form.component';
 import { DepartmentListComponent } from './components/department/department-list.component';
+import { DepartmentFormComponent } from './components/department/department-form.component';
 import { EmployeeListComponent } from './components/employee/employee-list.component';
 import { EmployeeFormComponent } from './components/employee/employee-form.component';
 import { LeaveTypeListComponent } from './components/leave-type/leave-type-list.component';
 import { LeaveTypeFormComponent } from './components/leave-type/leave-type-form.component';
 import { LeaveListComponent } from './components/leave/leave-list.component';
 import { LeaveFormComponent } from './components/leave/leave-form.component';
+import { LoginComponent } from './components/auth/login.component';
+import { ResetPasswordComponent } from './components/auth/reset-password.component';
 
 export const routes: Routes = [
-  { path: '', redirectTo: '/dashboard', pathMatch: 'full' },
+  { path: '', redirectTo: '/login', pathMatch: 'full' },
+  { path: 'login', component: LoginComponent },
+  { path: 'reset-password', component: ResetPasswordComponent },
   {
     path: 'dashboard',
     loadComponent: () => import('./components/dashboard/dashboard.component').then(m => m.DashboardComponent)

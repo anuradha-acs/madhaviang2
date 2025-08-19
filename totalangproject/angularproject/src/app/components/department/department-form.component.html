@@ -1,0 +1,67 @@
+
+<div class="container-fluid">
+  <div class="card">
+    <div class="card-header">
+      <i class="fa fa-building"></i>
+      {{ isEdit ? 'Edit Department' : 'Add New Department' }}
+    </div>
+    <div class="card-body">
+      <form (ngSubmit)="onSubmit()" #departmentForm="ngForm">
+        <div class="form-group">
+          <label for="department">Department Name *</label>
+          <input 
+            type="text" 
+            class="form-control" 
+            id="department"
+            name="department"
+            [(ngModel)]="department.DEPARTMENT"
+            required
+            placeholder="Enter department name">
+        </div>
+
+        <div class="form-group">
+          <label for="departmentdesc">Department Description</label>
+          <textarea 
+            class="form-control" 
+            id="departmentdesc"
+            name="departmentdesc"
+            [(ngModel)]="department.DEPARTMENTDESC"
+            rows="3"
+            placeholder="Enter department description"></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="company">Company *</label>
+          <select 
+            class="form-control" 
+            id="company"
+            name="company"
+            [(ngModel)]="department.COMPANY"
+            required>
+            <option value="">Select Company</option>
+            <option *ngFor="let company of companies" [value]="company.COMPANY">
+              {{ company.COMPANY }}
+            </option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <button 
+            type="submit" 
+            class="btn btn-primary"
+            [disabled]="!departmentForm.form.valid || isLoading">
+            <i class="fa fa-save"></i>
+            {{ isLoading ? 'Saving...' : (isEdit ? 'Update Department' : 'Save Department') }}
+          </button>
+          <button 
+            type="button" 
+            class="btn btn-secondary ml-2"
+            (click)="onCancel()">
+            <i class="fa fa-times"></i>
+            Cancel
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

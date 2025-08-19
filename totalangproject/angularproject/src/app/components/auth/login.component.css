@@ -1,0 +1,33 @@
+
+.bg-dark {
+  background-color: #343a40 !important;
+}
+
+.container {
+  padding-top: 50px;
+}
+
+.card-login {
+  max-width: 25rem;
+}
+
+.card-header {
+  font-weight: bold;
+  background-color: #007bff;
+  color: white;
+  text-align: center;
+}
+
+.form-group {
+  margin-bottom: 1rem;
+}
+
+.btn-block {
+  display: block;
+  width: 100%;
+  margin-bottom: 10px;
+}
+
+.alert {
+  margin-bottom: 15px;
+}

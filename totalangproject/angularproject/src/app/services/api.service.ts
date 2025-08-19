@@ -1,136 +1,140 @@
 import { Injectable } from '@angular/core';
-import { HttpClient, HttpHeaders } from '@angular/common/http';
+import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { Company } from '../models/company.model';
 import { Department } from '../models/department.model';
 import { Employee } from '../models/employee.model';
-import { LeaveType } from '../models/leave-type.model';
 import { Leave } from '../models/leave.model';
+import { LeaveType } from '../models/leave-type.model';
 
 @Injectable({
   providedIn: 'root'
 })
 export class ApiService {
-  private apiUrl = '/Api';
-
-  private httpOptions = {
-    headers: new HttpHeaders({
-      'Content-Type': 'application/json'
-    })
-  };
+  private baseUrl = 'Api';
 
   constructor(private http: HttpClient) { }
 
-  // Company CRUD operations
+  // Authentication methods
+  login(email: string, password: string): Observable<any> {
+    return this.http.post(`${this.baseUrl}/auth.php?action=login`, { email, password });
+  }
+
+  logout(): Observable<any> {
+    return this.http.get(`${this.baseUrl}/auth.php?action=logout`);
+  }
+
+  resetPassword(email: string): Observable<any> {
+    return this.http.post(`${this.baseUrl}/auth.php?action=reset-password`, { email });
+  }
+
+  // Company methods
   getCompanies(): Observable<Company[]> {
-    return this.http.get<Company[]>(`${this.apiUrl}/company.php`);
+    return this.http.get<Company[]>(`${this.baseUrl}/company.php`);
   }
 
   getCompany(id: number): Observable<Company> {
-    return this.http.get<Company>(`${this.apiUrl}/company.php?id=${id}`);
+    return this.http.get<Company>(`${this.baseUrl}/company.php?id=${id}`);
   }
 
   createCompany(company: Company): Observable<any> {
-    return this.http.post(`${this.apiUrl}/company.php`, company, this.httpOptions);
+    return this.http.post(`${this.baseUrl}/company.php`, company);
   }
 
   updateCompany(id: number, company: Company): Observable<any> {
-    return this.http.put(`${this.apiUrl}/company.php?id=${id}`, company, this.httpOptions);
+    return this.http.put(`${this.baseUrl}/company.php?id=${id}`, company);
   }
 
   deleteCompany(id: number): Observable<any> {
-    return this.http.delete(`${this.apiUrl}/company.php?id=${id}`);
+    return this.http.delete(`${this.baseUrl}/company.php?id=${id}`);
   }
 
-  // Department CRUD operations
+  // Department methods
   getDepartments(): Observable<Department[]> {
-    return this.http.get<Department[]>(`${this.apiUrl}/department.php`);
+    return this.http.get<Department[]>(`${this.baseUrl}/department.php`);
   }
 
   getDepartment(id: number): Observable<Department> {
-    return this.http.get<Department>(`${this.apiUrl}/department.php?id=${id}`);
+    return this.http.get<Department>(`${this.baseUrl}/department.php?id=${id}`);
   }
 
   createDepartment(department: Department): Observable<any> {
-    return this.http.post(`${this.apiUrl}/department.php`, department, this.httpOptions);
+    return this.http.post(`${this.baseUrl}/department.php`, department);
   }
 
   updateDepartment(id: number, department: Department): Observable<any> {
-    return this.http.put(`${this.apiUrl}/department.php?id=${id}`, department, this.httpOptions);
+    return this.http.put(`${this.baseUrl}/department.php?id=${id}`, department);
   }
 
   deleteDepartment(id: number): Observable<any> {
-    return this.http.delete(`${this.apiUrl}/department.php?id=${id}`);
+    return this.http.delete(`${this.baseUrl}/department.php?id=${id}`);
   }
 
-  // Employee CRUD operations
+  // Employee methods
   getEmployees(): Observable<Employee[]> {
-    return this.http.get<Employee[]>(`${this.apiUrl}/employee.php`);
+    return this.http.get<Employee[]>(`${this.baseUrl}/employee.php`);
   }
 
   getEmployee(id: number): Observable<Employee> {
-    return this.http.get<Employee>(`${this.apiUrl}/employee.php?id=${id}`);
+    return this.http.get<Employee>(`${this.baseUrl}/employee.php?id=${id}`);
   }
 
   createEmployee(employee: Employee): Observable<any> {
-    return this.http.post(`${this.apiUrl}/employee.php`, employee, this.httpOptions);
+    return this.http.post(`${this.baseUrl}/employee.php`, employee);
   }
 
   updateEmployee(id: number, employee: Employee): Observable<any> {
-    return this.http.put(`${this.apiUrl}/employee.php?id=${id}`, employee, this.httpOptions);
+    return this.http.put(`${this.baseUrl}/employee.php?id=${id}`, employee);
   }
 
   deleteEmployee(id: number): Observable<any> {
-    return this.http.delete(`${this.apiUrl}/employee.php?id=${id}`);
+    return this.http.delete(`${this.baseUrl}/employee.php?id=${id}`);
   }
 
-  // LeaveType CRUD operations
+  // Leave Type methods
   getLeaveTypes(): Observable<LeaveType[]> {
-    return this.http.get<LeaveType[]>(`${this.apiUrl}/leavetype.php`);
+    return this.http.get<LeaveType[]>(`${this.baseUrl}/leave-type.php`);
   }
 
   getLeaveType(id: number): Observable<LeaveType> {
-    return this.http.get<LeaveType>(`${this.apiUrl}/leavetype.php?id=${id}`);
+    return this.http.get<LeaveType>(`${this.baseUrl}/leave-type.php?id=${id}`);
   }
 
   createLeaveType(leaveType: LeaveType): Observable<any> {
-    return this.http.post(`${this.apiUrl}/leavetype.php`, leaveType, this.httpOptions);
+    return this.http.post(`${this.baseUrl}/leave-type.php`, leaveType);
   }
 
   updateLeaveType(id: number, leaveType: LeaveType): Observable<any> {
-    return this.http.put(`${this.apiUrl}/leavetype.php?id=${id}`, leaveType, this.httpOptions);
+    return this.http.put(`${this.baseUrl}/leave-type.php?id=${id}`, leaveType);
   }
 
   deleteLeaveType(id: number): Observable<any> {
-    return this.http.delete(`${this.apiUrl}/leavetype.php?id=${id}`);
+    return this.http.delete(`${this.baseUrl}/leave-type.php?id=${id}`);
   }
 
-  // Leave CRUD operations
+  // Leave methods
   getLeaves(): Observable<Leave[]> {
-    return this.http.get<Leave[]>(`${this.apiUrl}/leave.php`);
+    return this.http.get<Leave[]>(`${this.baseUrl}/leave.php`);
   }
 
   getLeave(id: number): Observable<Leave> {
-    return this.http.get<Leave>(`${this.apiUrl}/leave.php?id=${id}`);
+    return this.http.get<Leave>(`${this.baseUrl}/leave.php?id=${id}`);
   }
 
   createLeave(leave: Leave): Observable<any> {
-    return this.http.post(`${this.apiUrl}/leave.php`, leave, this.httpOptions);
+    return this.http.post(`${this.baseUrl}/leave.php`, leave);
   }
 
   updateLeave(id: number, leave: Leave): Observable<any> {
-    return this.http.put(`${this.apiUrl}/leave.php?id=${id}`, leave, this.httpOptions);
+    return this.http.put(`${this.baseUrl}/leave.php?id=${id}`, leave);
   }
 
   deleteLeave(id: number): Observable<any> {
-    return this.http.delete(`${this.apiUrl}/leave.php?id=${id}`);
+    return this.http.delete(`${this.baseUrl}/leave.php?id=${id}`);
   }
 
-  approveLeave(id: number): Observable<any> {
-    return this.http.post(`${this.apiUrl}/leave.php?id=${id}&action=approve`, null, this.httpOptions);
-  }
-
-  rejectLeave(id: number): Observable<any> {
-    return this.http.post(`${this.apiUrl}/leave.php?id=${id}&action=reject`, null, this.httpOptions);
+  // Dashboard/Statistics methods
+  getDashboardStats(): Observable<any> {
+    return this.http.get(`${this.baseUrl}/dashboard.php`);
   }
 }
